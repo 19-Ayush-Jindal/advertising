@@ -11,7 +11,8 @@ from flask_cors import CORS
 from huggingface_hub import InferenceClient
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
-app = Flask(__name__)
+#app = Flask(__name__)
+app = Flask(__name__, static_folder='frontend', static_url_path='')
 CORS(app)
 
 # --- CONFIGURATION ---
@@ -245,6 +246,11 @@ def generate_poster():
         traceback.print_exc()
         return jsonify({"status": "error", "error": str(e)}), 500
 
+@app.route('/')
+def serve_frontend():
+    return app.send_static_file('index.html')
+
 if __name__ == '__main__':
     port = int(os.environ.get('PORT', 5001))
     app.run(host='0.0.0.0', port=port)
+
